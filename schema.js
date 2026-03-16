@@ -1,4 +1,4 @@
-const Joi = require('joi');
+const Joi = require("joi");
 
 module.exports.listingSchema = Joi.object({
   listing: Joi.object({
@@ -8,16 +8,13 @@ module.exports.listingSchema = Joi.object({
     country: Joi.string().required(),
     price: Joi.number().required(),
 
-    image: Joi.object({
-      filename: Joi.string().allow("", null),
-      url: Joi.string().allow("", null),
-    })
-  }).required()
+    image: Joi.string().allow("", null), // FIX HERE
+  }).required(),
 });
 
 module.exports.reviewSchema = Joi.object({
   review: Joi.object({
     rating: Joi.number().required().min(1).max(5),
-    comment: Joi.string().required()
-  }).required()
-})
+    comment: Joi.string().required(),
+  }).required(),
+});
