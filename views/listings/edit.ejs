@@ -9,6 +9,7 @@
       action="/listings/<%= listing._id %>?_method=put"
       novalidate
       class="needs-validation"
+      enctype="multipart/form-data"
     >
       <div class="mb-3">
         <input
@@ -27,16 +28,24 @@
 <%= listing.description %></textarea
         >
       </div>
+      <div class="mb-3 col-md-4 text-center">
+        <label class="form-label d-block">Current Image</label>
+        <img
+          src="<%=  originalImageUrl %>"
+          class="img-fluid rounded border shadow-sm listing-img-preview"
+          alt="listing image"
+        />
+      </div>
+      >
 
       <div class="mb-3">
         <input
           name="listing[image]"
           value="<%= listing.image.url %>"
-          type="text"
+          type="file"
           class="form-control"
-          required
         />
-        <label for="image" class="form-label">Image Link</label>
+        <label for="image" class="form-label">Upload New Image </label>
       </div>
 
       <div class="row">
@@ -46,7 +55,6 @@
             value="<%= listing.price %>"
             type="number"
             class="form-control"
-            required
           />
           <label for="price" class="form-label">Price</label>
         </div>
